@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <style>
+    body { margin: 0; background: #eff5f1; color: #153a30; font: 1.15rem/1.5 system-ui; }
+    main { max-width: 28rem; margin: 14vh auto; padding: 1.5rem; }
+    h1 { line-height: 1.1; }
+    label, input { display: block; }
+    input { box-sizing: border-box; width: 100%; margin: .3rem 0 1rem; padding: .7rem; font: inherit; }
+    button { background: #145e49; color: white; border: 0; border-radius: .5rem; padding: .8rem 1.5rem; font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg aria-hidden="true" width="40" height="32" viewBox="0 0 40 32" fill="none">
+      <path d="M3 9Q20 -4 37 9 M9 16Q20 7 31 16 M15 23Q20 18 25 23" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="20" cy="28" r="2" fill="currentColor"/>
+    </svg>
+    <h1>Login</h1>
+    <p role="alert" lang="en" {{ERROR_VISIBILITY}}><strong>invalid auth</strong></p>
+    <form method="post" action="/login" autocomplete="off">
+      <label for="user">username</label>
+      <input id="user" name="user" maxlength="24" required>
+      <label for="password">password</label>
+      <input id="password" type="password" required>
+      <button type="submit">Login</button>
+    </form>
+  </main>
+  <script src="/sha256.js"></script>
+  <script>
+    const challenge = '{{CHALLENGE}}';
+    document.querySelector('form').addEventListener('formdata', event => {
+      const encode = value => new TextEncoder().encode(value);
+      const password = document.querySelector('#password').value;
+      const message = challenge + ':' + event.formData.get('user');
+      const digest = sha256.hmac(encode(password), encode(message));
+      const proof = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+      event.formData.set('challenge', challenge);
+      event.formData.set('proof', proof);
+    });
+  </script>
+  <script src="/clock.js"></script>
+</body>
+</html>

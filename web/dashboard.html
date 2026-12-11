@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="10">
+  <title>Devices</title>
+  <style>
+    body { margin: 1rem auto; max-width: 48rem; padding: 0 .5rem; background: #eff5f1; color: #153a30; font: 1rem/1.5 system-ui; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { text-align: left; padding: .4rem; border-bottom: 1px solid #b5c9c1; }
+    section { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Devices</h1>
+    <p>Online: {{ONLINE}} · Registered devices: {{COUNT}}</p>
+    <p {{STORAGE_WARNING}}>Storage error. Some history may be lost after a restart.</p>
+    <p {{FULL_WARNING}}>Each new device now replaces the oldest registered device.</p>
+    <h2>Recent activity</h2>
+    <p {{EMPTY}}>No activity recorded yet.</p>
+    <section {{ACTIVITY}}>
+      <table>
+        <thead><tr><th>Time since event</th><th>MAC address</th><th>Activity</th><th>User</th></tr></thead>
+        <tbody>{{EVENT_ROWS}}</tbody>
+      </table>
+    </section>
+    <section {{DEVICES}}>
+      <h2>Registered devices</h2>
+      <table>
+        <thead><tr><th>MAC address</th><th>Status</th><th>Connections</th></tr></thead>
+        <tbody>{{DEVICE_ROWS}}</tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/clock.js"></script>
+</body>
+</html>
